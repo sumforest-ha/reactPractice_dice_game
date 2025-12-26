@@ -1,43 +1,29 @@
-
-import { useState } from "react";
-import Button from "./Button/Button";
-import Board from "./Board/Board";
+import { useState } from 'react';
+import Button from './Button/Button';
+import Board from './Board/Board';
 
 function random(n) {
-  return Math.ceil(Math.random() * n)
+  return Math.ceil(Math.random() * n);
 }
 
 function App() {
-  const [num, setNum] = useState(1)
-  const [sum, setSum] = useState(0)
-  const [gameHistory, setGameHistory] = useState([])
-  const [otherNum, setOtherNum] = useState(1)
-  const [otherSum, setOtherSum] = useState(0)
-  const [otherGameHistory, setOtherGameHistory] = useState([])
-
+  const [myHistory, setMyHistory] = useState([]);
+  const [otherHistory, setOtherHistory] = useState([]);
 
   const handleRollClick = () => {
-    const nextNum = random(6)
-    const nextOtherNum = random(6)
-    setNum(nextNum)
-    setSum(sum + nextNum)
-    setGameHistory([...gameHistory, nextNum])
-    setOtherNum(nextOtherNum)
-    setOtherSum(sum + nextOtherNum)
-    setOtherGameHistory([...otherGameHistory, nextOtherNum])
-  }
-
+    const nextMyNum = random(6);
+    const nextOtherNum = random(6);
+    setMyHistory([...myHistory, nextMyNum]);
+    setOtherHistory([...otherHistory, nextOtherNum]);
+  };
 
   const handleClearClick = () => {
-    setNum(1)
-    setSum(0)
-    setGameHistory([])
-    setOtherNum(1)
-    setOtherSum(0)
-    setOtherGameHistory([])
-
-  }
- 
+    setMyHistory([]);
+    setOtherHistory([]);
+  };
+  
+  const myNum = myHistory[myHistory.length - 1] || 1;
+  const otherNum = otherHistory[otherHistory.length - 1] || 1;
 
   return (
     <div>
@@ -47,22 +33,21 @@ function App() {
         <Button onClick={handleClearClick}>처음부터</Button>
       </div>
       <div>
-        <Board 
-          name="나" 
-          color="purple" 
-          num={num} sum={sum} 
-          gameHistory={gameHistory}
-          isLoser={num < otherNum}/>
-        <Board 
-          name="상대" 
-          color="red" 
-          num={otherNum} 
-          sum={otherSum} 
-          gameHistory={otherGameHistory}
-          isLoser={otherNum < num} />
+        <Board
+          name="나"
+          color="purple"
+          gameHistory={myHistory}
+          isLoser={myNum < otherNum}
+        />
+        <Board
+          name="상대"
+          color="red"
+          gameHistory={otherHistory}
+          isLoser={otherNum < myNum}
+        />
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
